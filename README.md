@@ -6,11 +6,10 @@
 
 ## 安装
 
-在 Magpie 的「插件 → 添加插件」里填入本项目的绝对路径。也可以在终端运行下面的命令，路径按实际目录替换：
+在 Magpie 的「插件 → 添加插件」中输入 `magpie-scnet-connect`，或运行：
 
-```powershell
-magpie plugin add 'F:\code\magpie-scnet-connect'
-magpie plugin list --json
+```sh
+magpie plugin add magpie-scnet-connect
 magpie plugin login scnet
 magpie provider test scnet SCNet-Max
 ```
@@ -22,6 +21,8 @@ magpie provider test scnet SCNet-Max
 | SCNet 手机短信登录 | 使用已注册的 SCNet 手机号登录。支持模型调用、查看免费额度、手动签到及每日自动签到。 |
 | SCNet 模型服务 API Key | 输入 SCNet 提供的 `sk-…` Key，用于模型调用。 |
 | 导入本机 SCNet 客户端 Key | 从运行 Magpie 的机器上读取客户端已落盘的 Key，用于模型调用。Key 轮换后需重新导入。 |
+
+短信登录会获取该账号的模型服务 API Key。如果 SCNet 返回「模型服务尚未开通」，插件会尝试为当前账号开通模型服务，再获取 Key。
 
 如果平台要求图形验证码，请在 SCNet 官网或客户端完成验证。客户端登录后发起一次模型对话，再选择导入本机 Key。远程 Magpie 或 Docker 中，短信登录和手动输入 API Key 更方便。
 

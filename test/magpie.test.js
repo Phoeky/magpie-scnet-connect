@@ -93,9 +93,25 @@ test('SMS callback stores an account and can exchange its session again at renew
   assert.match((await sms.authorize({ phone: '13800001234' })).error, /图形验证/);
 });
 
-test('zero quota blocks chat and a successful check-in refreshes the cached balance', async (t) => {
+test('SMS accounts forward chat directly and map upstream quota errors to 429', async (t) => {
+  let status = 402;
+  const calls = [];
+  stubFetch(t, (url) => {
+    calls.push(url.href);
+    return status === 200 ? Response.json({ choices: [] }) : Response.json({ error: { message: 'Insufficient balance' } }, { status });
+  });
+  const { auth } = await plugin.server();
+  const loader = await auth.loader(async () => ACCOUNT);
+  const response = await loader.fetch(chatURL, chatRequest);
+  assert.equal(response.status, 429);
+  assert.equal((await response.json()).error.code, 'SCNET_FREE_CREDIT_EMPTY');
+  status = 200;
+  assert.equal((await loader.fetch(chatURL, chatRequest)).status, 200);
+  assert.deepEqual(calls, [chatURL, chatURL]);
+});
+
+test('usage reports the balance and check-in claims the daily reward once', async (t) => {
   let claimed = false;
-  let chatCalls = 0;
   stubFetch(t, (url) => {
     switch (url.pathname) {
       case '/acx/user/customer/group/curuser-group-list': return json([{ accountId: 'account' }]);
@@ -109,19 +125,13 @@ test('zero quota blocks chat and a successful check-in refreshes the cached bala
       });
       case '/acx/market/coupon/redeem-status': return json({ status: claimed ? 20 : 0 });
       case '/acx/market/coupon/claim-and-redeem': claimed = true; return json({});
-      case '/api/llm/v1/chat/completions': chatCalls += 1; return Response.json({ choices: [] });
       default: assert.fail(`Unexpected request ${url.pathname}`);
     }
   });
   const { auth } = await plugin.server();
   const getAuth = async () => ACCOUNT;
-  const loader = await auth.loader(getAuth);
   assert.equal((await auth.usage(getAuth)).windows[0].balance, 0);
-  assert.equal((await loader.fetch(chatURL, chatRequest)).status, 429);
-  assert.equal(chatCalls, 0);
   assert.equal((await auth.checkin(getAuth)).outcome, 'claimed');
   assert.equal((await auth.checkin(getAuth)).outcome, 'done');
   assert.equal((await auth.usage(getAuth)).windows[0].balance, 100);
-  assert.equal((await loader.fetch(chatURL, chatRequest)).status, 200);
-  assert.equal(chatCalls, 1);
 });

@@ -1,6 +1,6 @@
 {
   "name": "magpie-scnet-connect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SCNet model provider for Magpie",
   "type": "module",
   "main": "./lib/magpie.js",
@@ -13,7 +13,10 @@
     "icon.png",
     "README.md"
   ],
-  "repository": "github:Phoeky/magpie-scnet-connect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phoeky/magpie-scnet-connect.git"
+  },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
