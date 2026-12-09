@@ -1,0 +1,39 @@
+{
+  "name": "magpie-scnet-connect",
+  "version": "0.1.0",
+  "description": "SCNet model provider for Magpie",
+  "type": "module",
+  "main": "./lib/magpie.js",
+  "exports": {
+    ".": "./lib/magpie.js",
+    "./server": "./lib/magpie.js"
+  },
+  "files": [
+    "lib",
+    "icon.png",
+    "README.md"
+  ],
+  "repository": "github:Phoeky/magpie-scnet-connect",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "scnet",
+    "model-provider"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "SCNet Connect",
+    "summary": {
+      "en": "SCNet models, SMS sign-in, quota and daily check-in",
+      "zh": "SCNet 模型、短信登录、额度与每日签到"
+    },
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABaBJREFUaEPtl22MVNUZx3/PuTuzLwOMKCDBZXfYHbe6NiulBG0sKSZtLCq4NLgf+gXRqNEYkn7wrUktxtImfSG1L6L2Q4vGEhcjCygKjYrEtjQuxloQ3Z3dndUJuFEBF4bZeTn3ac5ldjvQWE3uB2tyT3InM/c8z3Pu/+U5547wJR/yJX9+IgBftIKRApECIRmILBSSwNDpkQKhKQxZIFIgJIGh0yMFQlMYskCkQEgCQ6dHCoSmMGSBKQXWg1nUkr7UF34LzKype1xFnliVHfyTu7dzQceSirV3ikgXnPlDJMKHivyolB3s7wF7dOzjXar+HDf3jyuv/Mmq7FCf+97b3NzYUNfY7aveIzCh6HPdo0MbPgvDK6lUwzjeMqPmfGu9fyVzcw9fzd5KsLb7UDA7Wtq/oUa2oMwDvJqiFjgO+msR87GiP0SZDTT8J0YqoGMoh0S9tW27d+0XodnND333miOmbBauODLw0e4LuxKF+sItiD4MFER08w3ZoTs+C8Cz7e1zTMU8JaKXq8rPvXL+kRVHjpyeAtDb1paMW5MBZgmSV9ij6PNGdLGqrAHeQGUQ0e8BM6qJHygMA+3AHMeECsuTqeaX8gW7pf6hny4iXr/g9Jrvo8hA9+jgJf8LwM6Ojlm2aJeCaRfxD/rY/auy2RN/aWtryau5HJ9fAh2qstmK7b1gQcueq/furQQKbEulzhOtO15l4oQqm+bPTv54eGysrk6nNZlYZTHKfcCyM4rJA2Vb+D3FGaVpyZIpWe32ffN6ZXThQA9bbV9rOkui6YOTD2zomn7vDxoBX+CfDRNNS89VoJgduivWmr5J4FdATMAoONWLBrlN0FYL6xTmuzmgBJQTnn/Rd4aHPwkA7EqnZ5QqHESZX7WUW9AKUlLR19TXoyKBEi7+PWO4e+VIpndSetc/6wMnBhd9rekcMK/Q3P6txtzQvmpcWZC/qfJsrYV8zD5RfbJq2xMIJ1HOBxLAhCD9KtqBEvTU5FCpzHQKTTXxn+d1zGqM6TZBrwjaEnVo3XXWUNhkjH3whpGRsU/zbhXARcBJsbpIPXmn+oBFZzuBS10PIOwQlYOKPoTwPpg/ispeVXs7wmqXY5DV6pu/q7E7gK879ZsmGjdeM/ZWfqoHgh0CvGnpdKIxHvdP5otLfJXbVLhOwFmgtqmdDveXmuIbe95+u6QgWzs7E4yP2xtzuQmHvAYAb45mvIUtF98qwu8UrasB7QC8hUoB1FnTd4xXLTIVJr65Q639KzHZ5gCImgcbig2/OAtAb2dnPJ6f+LZjwBOzjgqvBRWMv8gXfqZwGeC2LWeRmCKnQNb7pvyMEDtPVB8X1X4x9jfFkZFMvDU9CjgF6B7NyBMXdiWSDfmnFVleo6oDsBVfDpyxlBwFf6NnvS3Wt8Yznl/g9LGeXK7Qm+qcG9fScwEAeFmUdSveyxyWM70FO1q/ssBi+4XAe/81FMoCryt8YuAqre5E5wT6CHtiVNaWta6/FoCLc1uhVHhJkK9W84JtVH3ZhfCowtxqkwbT7pxAdO3K7NDTfamFSdFTLwhc4RR3854X61gxfHgw+OEUqD9dvllVnfc8VKaDXhD4FD5EGBaVxzCVft83dwlmJWhSYIYKp1Rxu8G4J+aW67MD725PpV+cbLru0czXJoHubGtrsdZsn3zAyYNsW2v7clG5D8NMFA/BosG1oXl2cvviAwfKfamLH1bVbxqo96EimD+8OTqw6dx3Ient7Ew05ItLLHKdEX+wmGjs7Tl06Fgt28HJKLGlqF6lwoG4x6vXZjLjn9bUn/f+7q6uRGV8fLpfKo1PHlRnrbtsWV0hl5t5KpM55k78s5r48y7y/xYXvY1+0YpECkQKhGQgslBIAkOnRwqEpjBkgUiBkASGTo8UCE1hyAKRAiEJDJ0eKRCawpAF/g0+H1fRVdK1RAAAAABJRU5ErkJggg=="
+  }
+}
