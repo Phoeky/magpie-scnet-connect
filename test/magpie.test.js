@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import plugin from '../lib/magpie.js';
+import { mergeAccountModels, pickAllModels } from '../lib/scnet-catalog.js';
 import { DEFAULT_BASE_URL, DEFAULT_MODEL_ID } from '../lib/scnet-models.js';
 
 const ACCOUNT = {
@@ -26,6 +27,29 @@ function volume(balance) {
   });
 }
 
+test('shows all catalog models and pins SCNet-Max with a free label', () => {
+  const models = pickAllModels({ models: [
+    { id: 'paid-model', priceLabel: 'none' },
+    { id: DEFAULT_MODEL_ID, priceLabel: 'none' },
+    { id: 'free-model', priceLabel: 'free' },
+  ] });
+  assert.deepEqual(models.map(({ id }) => id), [DEFAULT_MODEL_ID, 'paid-model', 'free-model']);
+  assert.equal(models[0].priceLabel, 'free');
+});
+
+test('uses the account live model list and merges known metadata', () => {
+  const models = mergeAccountModels({ models: [
+    { id: 'paid-model', name: 'Paid Model', priceLabel: 'none', input: ['text', 'image'] },
+    { id: DEFAULT_MODEL_ID, name: 'SCNet-Max', priceLabel: 'none', input: ['text'] },
+    { id: 'local-only' },
+  ] }, ['paid-model', 'account-only', 'scnet-max', 'PAID-MODEL']);
+  assert.deepEqual(models.map(({ id }) => id), [DEFAULT_MODEL_ID, 'paid-model', 'account-only']);
+  assert.equal(models[0].priceLabel, 'free');
+  assert.deepEqual(models[1].input, ['text', 'image']);
+  assert.equal(models[2].id, 'account-only');
+  assert.equal(models[2].priceLabel, undefined);
+});
+
 test('registers the model and sends compatible chat requests without credentials from the caller', async (t) => {
   let chatCalls = 0;
   stubFetch(t, (url, init) => {
@@ -47,8 +71,11 @@ test('registers the model and sends compatible chat requests without credentials
   assert.deepEqual(provider.models[DEFAULT_MODEL_ID].modalities.input, ['text', 'image']);
   const auth = { type: 'api', key: 'sk-test' };
   const models = await hooks.provider.models(provider, { auth });
-  assert.equal(models['paid-only'], undefined);
+  assert.ok(Object.hasOwn(models, 'paid-only'));
+  assert.equal(Object.keys(models)[0], DEFAULT_MODEL_ID);
   assert.equal(models[DEFAULT_MODEL_ID].free, true);
+  assert.equal(models[DEFAULT_MODEL_ID].name, 'SCNet-Max · 免费');
+  assert.equal(models['paid-only'].free, false);
   assert.equal(models[DEFAULT_MODEL_ID].capabilities.input.image, true);
   assert.equal(models[DEFAULT_MODEL_ID].capabilities.reasoning, true);
   assert.equal(models[DEFAULT_MODEL_ID].api.npm, '@ai-sdk/openai-compatible');
