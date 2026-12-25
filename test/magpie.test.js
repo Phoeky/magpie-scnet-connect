@@ -20,7 +20,7 @@ function volume(balance) {
     totalBalance: balance,
     totalPurchaseCount: 100,
     totalUsed: 100 - balance,
-    list: [{
+    records: [{
       status: 'enable', resourceId: DEFAULT_MODEL_ID, balance, purchaseCount: 100,
       expireTime: '2099-05-01 00:00:00',
     }],
@@ -161,4 +161,25 @@ test('usage reports the balance and check-in claims the daily reward once', asyn
   assert.equal((await auth.checkin(getAuth)).outcome, 'claimed');
   assert.equal((await auth.checkin(getAuth)).outcome, 'done');
   assert.equal((await auth.usage(getAuth)).windows[0].balance, 100);
+});
+
+
+test('usage still accepts legacy list-shaped statistics', async (t) => {
+  stubFetch(t, (url) => {
+    switch (url.pathname) {
+      case '/acx/user/customer/group/curuser-group-list': return json([{ accountId: 'account' }]);
+      case '/acx/charge/account/llmapi/resource/list/statistics': return json({
+        totalBalance: 50,
+        totalPurchaseCount: 100,
+        totalUsed: 50,
+        list: [{
+          status: 'enable', resourceId: DEFAULT_MODEL_ID, balance: 50, purchaseCount: 100,
+          expireTime: '2099-05-01 00:00:00',
+        }],
+      });
+      default: assert.fail(`Unexpected request ${url.pathname}`);
+    }
+  });
+  const { auth } = await plugin.server();
+  assert.equal((await auth.usage(async () => ACCOUNT)).windows[0].balance, 50);
 });
